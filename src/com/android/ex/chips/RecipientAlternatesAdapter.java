@@ -415,7 +415,7 @@ public class RecipientAlternatesAdapter extends CursorAdapter {
         } else {
             projection = Queries.PHONE.getProjection();
 
-            if (directoryId == null || lookupKey == null) {
+            if (lookupKey == null) {
                 uri = Queries.PHONE.getContentUri();
                 desiredMimeType = null;
             } else {
@@ -441,14 +441,10 @@ public class RecipientAlternatesAdapter extends CursorAdapter {
             cursor = new MatrixCursor(projection);
         }
 
-        if (cursor != null) {
-            final Cursor resultCursor = removeUndesiredDestinations(cursor,
-                    desiredMimeType, lookupKey);
-            cursor.close();
-            return resultCursor;
-        }
+        final Cursor resultCursor = removeUndesiredDestinations(cursor, desiredMimeType, lookupKey);
+        cursor.close();
 
-        return cursor;
+        return resultCursor;
     }
 
     /**
